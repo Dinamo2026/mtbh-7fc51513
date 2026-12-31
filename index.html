@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4efe7">
@@ -86,6 +86,40 @@ main{max-width:640px;margin:0 auto;padding:0 12px}
 .sum li{margin:3px 0}
 .sum li b{font-weight:500}
 .sum .empty{color:var(--mute)}
+/* מבט כולל */
+.ov-intro{margin:-4px 4px 12px;color:var(--mute);font-size:15px}
+.ovw{background:var(--card);border-radius:18px;overflow:hidden;margin:0 0 16px;box-shadow:0 1px 0 var(--line),0 10px 28px rgba(60,40,20,.10)}
+.ovw-h{display:flex;justify-content:space-between;align-items:baseline;padding:11px 14px 8px}
+.ovw-h b{font-weight:500;font-size:18px}.ovw-h span{font-size:13px;color:var(--oak-d);font-weight:500}
+.ovi{position:relative;cursor:zoom-in}
+.ovi img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.ob{position:absolute;border:1.5px solid rgba(255,255,255,.75);border-radius:3px}
+.ob.f{border:2px solid #7fe0bd;background:rgba(31,111,92,.16)}
+.ob.c{border:2px dashed #ff8f78;background:rgba(180,74,51,.18)}
+.ob .bn{position:absolute;top:-1px;right:-1px;background:rgba(42,35,28,.8);color:#fff;font-size:9px;line-height:13px;min-width:13px;height:13px;text-align:center;border-radius:0 2px 0 4px;padding:0 2px}
+.ob.f .bn{background:var(--sel)}
+.ob .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;line-height:1;white-space:nowrap;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.leg{padding:6px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.lg{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.35;cursor:pointer}
+.lg .n{flex:none;background:var(--sel);color:#fff;font-size:12px;font-weight:500;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:12px;margin-top:1px}
+.lg.c .n{background:var(--meat)}
+.lg small{display:block;color:var(--mute);font-size:13px}
+.lg-empty{font-size:13px;color:var(--mute);padding:0 2px}
+.zbtn{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:11px;font-size:15px;font-weight:500;color:var(--sel)}
+.zoom{position:fixed;inset:0;z-index:35;background:#1b1611;display:none;flex-direction:column}
+.zoom.on{display:flex}
+.z-top{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;color:#fff}
+.z-top b{flex:1;font-weight:500;font-size:17px}
+.z-top button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;min-width:40px;height:38px;font-size:18px}
+.z-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.z-in{position:relative;margin:auto}
+.z-in img{display:block;width:100%;height:auto}
+.z-in .ob .bn{font-size:12px;line-height:17px;min-width:17px;height:17px}
+.ztags{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none}
+.ztags .otag{font-size:12px;height:21px;line-height:20px;max-width:170px}
+.z-foot{display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.z-foot button{flex:1;border:0;border-radius:12px;padding:11px 6px;font-size:15px;font-weight:500;background:rgba(255,255,255,.14);color:#fff}
+.z-hint{color:#bfb3a5;font-size:13px;text-align:center;padding:0 10px 4px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.warn{background:var(--meat)}
@@ -102,9 +136,19 @@ main{max-width:640px;margin:0 auto;padding:0 12px}
   <nav class="chips" id="chips"></nav>
 </div></div>
 <main id="list"></main>
+<main id="ovm"><div class="wh" id="h-ov"><h2>כל המטבח</h2><span id="c-ov"></span></div>
+<p class="ov-intro">כל צד של המטבח בתמונה אחת, וכל מגירה עם מה ששובץ בה. נוגעים בתמונה כדי להגדיל, ובמגירה כדי לשנות.</p>
+<div id="ov"></div></main>
+<div class="zoom" id="zoom">
+  <div class="z-top"><button id="zx" aria-label="סגירה">✕</button><b id="zt"></b><button id="zm" aria-label="הקטנה">−</button><button id="zp" aria-label="הגדלה">+</button></div>
+  <div class="z-sc" id="zsc" dir="ltr"><div class="z-in" id="zin"></div></div>
+  <div class="z-hint">גוללים לצדדים · נוגעים במגירה כדי לשנות מה בה</div>
+  <div class="z-foot"><button id="zprev">→ הצד הקודם</button><button id="znext">הצד הבא ←</button></div>
+</div>
 <div class="dock"><div class="dock-in">
+  <button id="bov">🔍 כל המטבח</button>
   <button id="bsum">📋 סיכום</button>
-  <button id="bwa" class="pri">שליחה בוואטסאפ</button>
+  <button id="bwa" class="pri">וואטסאפ</button>
 </div></div>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" aria-modal="true" role="dialog">
@@ -161,13 +205,13 @@ function renderCard(uid){const u=UNITS[uid],l=inUnit(uid),c=u.card;
 function renderTop(){const placed=S.items.filter(i=>S.at[i]).length;
   $('ptxt').textContent=`שובצו ${placed} מתוך ${S.items.length} פריטים`;$('pbar').style.width=(S.items.length?placed/S.items.length*100:0)+'%';
   WALLS.forEach(w=>{$('c-'+w.id).textContent=`${w.units.filter(u=>inUnit(u.id).length).length}/${w.units.length} עם תכולה`})}
-function renderAll(){ORDER.forEach(renderCard);renderTop();save()}
+function renderAll(){ORDER.forEach(renderCard);renderTop();renderOv();save()}
 
 // גיליון בחירה
 let cur=null,mode=null;
 function openSheet(){$('scrim').classList.add('on');$('sheet').classList.add('on');document.body.style.overflow='hidden'}
-function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.remove('on');document.body.style.overflow='';
-  if(mode==='unit'&&cur){const c=UNITS[cur].card;const r=c.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)c.scrollIntoView({block:'center'})}mode=null}
+function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.remove('on');if(!zw)document.body.style.overflow='';
+  if(mode==='unit'&&cur&&!zw){const c=UNITS[cur].card;const r=c.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)c.scrollIntoView({block:'center'})}mode=null}
 $('scrim').onclick=closeSheet;
 function openUnit(uid){cur=uid;mode='unit';renderSheet();openSheet();$('shbody').scrollTop=0}
 function itemBtn(i){const at=S.at[i],here=at===cur,el=at&&!here;
@@ -205,6 +249,42 @@ $('bsum').onclick=()=>{mode='sum';
   $('bdone').onclick=closeSheet;$('bcopy').onclick=copy;openSheet();$('shbody').scrollTop=0};
 async function copy(){const t=asText();try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('הרשימה הועתקה')}
 $('bwa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(asText())};
+
+
+// מבט כולל: כל צד בתמונה אחת, עם מה ששובץ בכל מגירה
+const ovA=document.createElement('a');ovA.href='#h-ov';ovA.dataset.w='ov';ovA.textContent='🔍 כל המטבח';chips.appendChild(ovA);
+const pc=n=>n+'%';
+function boxes(w,full){return w.units.map(u=>{const l=inUnit(u.id),[x,y,bw,bh]=u.rect,f=l.length>0,c=clash(u.id);
+  const inner=full?(f?`<div class="ztags">${l.map(i=>`<span class="otag ${cat(i)}" dir="rtl">${icon(i)} ${esc(i)}</span>`).join('')}</div>`:'')
+    :(f?`<span class="ic">${l.slice(0,4).map(icon).join('')}${l.length>4?'+':''}</span>`:'');
+  return `<div class="ob ${f?'f':''} ${c?'c':''}" data-u="${u.id}" style="left:${pc(x)};top:${pc(y)};width:${pc(bw)};height:${pc(bh)}"><span class="bn">${u.num}</span>${inner}</div>`}).join('')}
+function renderOv(){let tot=0;
+  $('ov').innerHTML=WALLS.map(w=>{const fl=w.units.filter(u=>inUnit(u.id).length);tot+=fl.length;
+    return `<section class="ovw"><div class="ovw-h"><b>${esc(w.name)}</b><span>${fl.length}/${w.units.length} עם תכולה</span></div>
+    <div class="ovi" data-w="${w.id}"><img src="${w.url}" alt="${esc(w.name)}">${boxes(w,false)}</div>
+    <div class="leg">${fl.length?fl.map(u=>`<div class="lg ${clash(u.id)?'c':''}" data-u="${u.id}"><span class="n">${u.num}</span><span>${inUnit(u.id).map(i=>icon(i)+' '+esc(i)).join(' · ')}<small>${esc(u.name)}${clash(u.id)?' · ⚠︎ חלבי ובשרי יחד':''}</small></span></div>`).join(''):'<div class="lg-empty">עוד לא שובץ כלום בצד הזה</div>'}</div>
+    <button class="zbtn" data-w="${w.id}">🔍 להגדיל את ${esc(w.name)}</button></section>`}).join('');
+  $('c-ov').textContent=`${tot}/${ORDER.length} עם תכולה`;
+  $('ov').querySelectorAll('.ovi,.zbtn').forEach(e=>e.onclick=()=>openZoom(e.dataset.w));
+  $('ov').querySelectorAll('.lg').forEach(e=>e.onclick=()=>openUnit(e.dataset.u));
+  if(zw)renderZoom(false)}
+let zw=null,zl=2;
+function renderZoom(center){const w=WALLS.find(x=>x.id===zw),k=WALLS.indexOf(w),sc=$('zsc');
+  $('zt').textContent=w.name;const vw=sc.clientWidth,vh=sc.clientHeight;
+  const width=Math.max(vw,Math.min(vw*zl,vh*1.5*zl*.75));
+  const fx=sc.scrollWidth>vw?(sc.scrollLeft+vw/2)/sc.scrollWidth:.5;
+  $('zin').style.width=width+'px';$('zin').innerHTML=`<img src="${w.url}" alt="">${boxes(w,true)}`;
+  $('zin').querySelectorAll('.ob').forEach(b=>b.onclick=()=>openUnit(b.dataset.u));
+  sc.scrollLeft=(center?.5:fx)*sc.scrollWidth-vw/2;if(center)sc.scrollTop=0;
+  $('zprev').disabled=!k;$('zprev').style.opacity=k?1:.35;$('znext').disabled=k===WALLS.length-1;$('znext').style.opacity=k<WALLS.length-1?1:.35}
+function openZoom(id){zw=id;$('zoom').classList.add('on');document.body.style.overflow='hidden';renderZoom(true)}
+$('zx').onclick=()=>{$('zoom').classList.remove('on');zw=null;document.body.style.overflow=''};
+$('zp').onclick=()=>{zl=Math.min(5,zl*1.35);renderZoom(false)};
+$('zm').onclick=()=>{zl=Math.max(1,zl/1.35);renderZoom(false)};
+$('zprev').onclick=()=>{const k=WALLS.findIndex(x=>x.id===zw);if(k>0){zw=WALLS[k-1].id;renderZoom(true)}};
+$('znext').onclick=()=>{const k=WALLS.findIndex(x=>x.id===zw);if(k<WALLS.length-1){zw=WALLS[k+1].id;renderZoom(true)}};
+addEventListener('resize',()=>{if(zw)renderZoom(false)});
+$('bov').onclick=()=>$('h-ov').scrollIntoView({behavior:'smooth',block:'start'});
 
 let tt=0;function toast(m,w){const el=$('toast');el.textContent=m;el.classList.toggle('warn',!!w);el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),w?3200:2000)}
 
